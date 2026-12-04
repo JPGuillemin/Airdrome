@@ -74,7 +74,7 @@
     width: 100%;
     height: 100%;
     background: rgba(0, 0, 0, 0.6);
-    z-index: 1000;
+    z-index: 10001;
   }
 
  .about-dialog-content {
@@ -93,7 +93,7 @@
     width: auto;
     box-shadow: 0 2px 10px rgba(0,0,0,0.2);
     border: 1px solid var(--theme-elevation-2);
-    z-index: 9999;
+    z-index: 10002;
     padding: 1rem;
   }
 

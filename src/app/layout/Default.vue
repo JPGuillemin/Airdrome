@@ -10,6 +10,10 @@
         <MobileNavBar />
       </main>
     </div>
+    <SettingsDialog
+      :visible="store.settingsVisible"
+      @close="store.hideSettings()"
+    />
   </div>
 </template>
 
@@ -19,6 +23,8 @@
   import Sidebar from '@/app/Sidebar.vue'
   import Player from '@/player/Player.vue'
   import MobileNavBar from '@/app/MobileNavBar.vue'
+  import SettingsDialog from '@/app/SettingsDialog.vue'
+  import { useMainStore } from '@/shared/store'
 
   export default defineComponent({
     components: {
@@ -26,6 +32,15 @@
       Sidebar: Sidebar,
       Player: Player,
       MobileNavBar: MobileNavBar,
+      SettingsDialog: SettingsDialog,
+    },
+
+    setup: function () {
+      var store = useMainStore()
+
+      return {
+        store: store,
+      }
     },
   })
 </script>

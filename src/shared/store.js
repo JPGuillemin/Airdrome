@@ -32,6 +32,9 @@ export var useMainStore = defineStore('main', {
       /** True while the side menu is open. */
       menuVisible: false,
 
+      /** True while the settings dialog is open. */
+      settingsVisible: false,
+
       /** Persisted sort order for the albums of an artist. */
       artistAlbumSortOrder: useLocalStorage('settings.artistAlbumSortOrder', 'desc')
     }
@@ -98,6 +101,24 @@ export var useMainStore = defineStore('main', {
      */
     toggleMenu: function() {
       this.menuVisible = !this.menuVisible
+    },
+
+    /**
+     * Open the settings dialog.
+     *
+     * @returns {void}
+     */
+    showSettings: function() {
+      this.settingsVisible = true
+    },
+
+    /**
+     * Close the settings dialog.
+     *
+     * @returns {void}
+     */
+    hideSettings: function() {
+      this.settingsVisible = false
     },
 
     /**

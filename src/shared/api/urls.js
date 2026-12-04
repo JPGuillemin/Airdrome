@@ -3,6 +3,8 @@
 // URL builders for media endpoints. Written in an explicit, ES5-friendly
 // style: var and function expressions.
 
+import { normalizeStreamQuality } from '@/shared/streamQuality'
+
 export var urlMethods = {
   /**
    * @param {string} id
@@ -47,11 +49,11 @@ export var urlMethods = {
     var server = this.auth.server
     var urlParams = this.auth.urlParams
     var storedQuality = Number(localStorage.getItem('streamQuality'))
-    var bitRate = 128
+    var bitRate = 132
     var audioCodec = localStorage.getItem('audioCodec') || 'mp3'
 
     if (Number.isFinite(storedQuality) && storedQuality > 0) {
-      bitRate = storedQuality
+      bitRate = normalizeStreamQuality(storedQuality)
     }
 
     if (bitRate === 1000) {
