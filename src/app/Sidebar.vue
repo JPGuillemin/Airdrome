@@ -56,20 +56,38 @@
   }
 
   .sidebar-container .sidebar-fixed {
-    padding-bottom: 100px;
-    width: 170px;
+    padding-bottom: 150px;
+    width: 190px;
     position: sticky;
     top: 46px;
-    max-height: 100vh;
+    max-height: calc(100vh - 46px);
     overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
     z-index: 500;
     background: var(--theme-elevation-0);
     border-right: 1px solid var(--theme-border);
     min-height: calc(100vh - var(--mobile-nav-height));
   }
 
+  .sidebar-container .sidebar-fixed::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .sidebar-container .sidebar-fixed::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
   .sidebar-container .sidebar-fixed::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.3);
+    background-color: rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+  }
+
+  .sidebar-container .sidebar-fixed::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.4);
   }
 
   .sidebar-container .sidebar-fixed::-webkit-scrollbar-track {
@@ -95,6 +113,7 @@
     margin-top: 46px;
     background: var(--theme-elevation-0);
     overflow-y: auto;
+    padding-bottom: 140px;
   }
 
   @media (max-width: 768px) {
