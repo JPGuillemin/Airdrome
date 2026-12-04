@@ -123,11 +123,15 @@ export var usePlayerStore = defineStore('player', {
       inTransition: false,
 
       /**
-       * True when the user explicitly paused.
-       * Used by the mobile auto-resume logic to avoid resuming after an
-       * OS-level interruption if the user had intentionally paused.
+       * Why playback is currently paused:
+       * - 'user'   explicit user action (or takeover): never auto-resume
+       * - 'device' output device disappeared: resume when one is added
+       * - 'system' OS/browser interruption: resume when visible again
+       * - null     not paused (playing, loading, buffering...)
+       * The initial value blocks auto-resume before the first explicit play.
+       * @type {'user'|'device'|'system'|null}
        */
-      userPaused: true,
+      pauseOrigin: 'user',
 
       /** Timestamp (ms) of the last takeover by another device. */
       takeoverAt: 0
@@ -352,24 +356,24 @@ export var usePlayerStore = defineStore('player', {
       await audio.play()
     },
 
-    /** Pause playback. */
+    /** Pause playback because the user asked for it. */
     pause: async function() {
-      this.userPaused = true
+      this.pauseOrigin = 'user'
       await audio.pause()
     },
 
     /**
-     * Pause because the OS or an output device interrupted playback.
-     * Unlike pause(), this does not mark the pause as user-initiated, so
-     * playback can resume when the device comes back.
+     * Pause because the output device disappeared. Unlike pause(), this
+     * allows playback to resume when an output device comes back.
      */
     interrupt: async function() {
+      this.pauseOrigin = 'device'
       await audio.pause()
     },
 
     /** Stop playback and clear the pipeline. */
     stop: async function() {
-      this.userPaused = true
+      this.pauseOrigin = 'user'
 
       await audio.stop()
       this.setMediaSessionPosition(this.duration, 0)

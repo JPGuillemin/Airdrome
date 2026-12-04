@@ -209,7 +209,7 @@ function handleTakeover(player, changedBy) {
   // Release first: nothing must write back and start a ping-pong.
   releaseSession()
   player.takeoverAt = Date.now()
-  // Sets userPaused so visibility/device handlers do not restart playback.
+  // Sets pauseOrigin = 'user' so visibility/device handlers do not restart playback.
   player.pause()
 }
 

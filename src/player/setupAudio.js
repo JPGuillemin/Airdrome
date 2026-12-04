@@ -187,7 +187,9 @@ export async function setupAudio(playerStore, mainStore) {
 
   audio.onplay = function() {
     playerStore.isPlaying = true
-    playerStore.userPaused = false
+    // Playback started: clear the pause cause, whatever path started it
+    // (user play, device reconnect, visibility resume...).
+    playerStore.pauseOrigin = null
     claimSession()
     playTime = Date.now()
     playerStore.setMediaSessionPosition()
@@ -199,6 +201,12 @@ export async function setupAudio(playerStore, mainStore) {
   }
 
   audio.onpause = function() {
+    // No explicit origin means the browser/OS paused us (focus loss, call...).
+    // Pauses initiated by the store already set 'user' or 'device' first.
+    if (playerStore.pauseOrigin === null) {
+      playerStore.pauseOrigin = 'system'
+    }
+
     playerStore.isPlaying = false
     onPlaybackStopped()
     pauseTime = Date.now()
@@ -220,7 +228,7 @@ export async function setupAudio(playerStore, mainStore) {
 
   audio.onplaying = function() {
     playerStore.isPlaying = true
-    playerStore.userPaused = false
+    playerStore.pauseOrigin = null
     playTime = Date.now()
     playerStore.setMediaSessionPosition()
     playerStore.setMediaSessionState('playing')
@@ -264,10 +272,12 @@ export async function setupAudio(playerStore, mainStore) {
   //
 
   var onVisibilityChange = throttle(async function() {
-    if (playerStore.isPlaying) {
+    // Only a system interruption is resumed by visibility. A device pause
+    // waits for the output to return, and a user pause stays paused.
+    if (playerStore.isPlaying || playerStore.pauseOrigin !== 'system') {
       return
     }
-    if (document.visibilityState === 'visible' && !playerStore.userPaused) {
+    if (document.visibilityState === 'visible') {
       playerStore.play()
     }
   }, 500, { leading: false, trailing: true })
@@ -335,7 +345,7 @@ export async function setupAudio(playerStore, mainStore) {
   var onDeviceChange = throttle(async function() {
     console.info('[devices] change')
 
-    if (!knownOutputs || playerStore.userPaused) {
+    if (!knownOutputs) {
       return
     }
 
@@ -345,7 +355,7 @@ export async function setupAudio(playerStore, mainStore) {
     deviceChangeToken = token
     await sleep(400)
 
-    if (token !== deviceChangeToken || playerStore.userPaused) {
+    if (token !== deviceChangeToken) {
       return
     }
 
@@ -359,7 +369,7 @@ export async function setupAudio(playerStore, mainStore) {
       return
     }
 
-    if (token !== deviceChangeToken || playerStore.userPaused) {
+    if (token !== deviceChangeToken) {
       knownOutputs = current
       return
     }
@@ -381,12 +391,18 @@ export async function setupAudio(playerStore, mainStore) {
 
     knownOutputs = current
 
+    // A user pause only freezes playback decisions, not the device baseline:
+    // changes that happen while paused must not be replayed on resume.
+    if (playerStore.pauseOrigin === 'user') {
+      return
+    }
+
     // A simultaneous removal + addition is a switch/reconnect, not a real
     // disconnect. Keep or restore playback instead of pausing.
     if (removed && added) {
       console.info('[devices] output switched -> keep playing')
 
-      if (!playerStore.isPlaying) {
+      if (!playerStore.isPlaying && playerStore.pauseOrigin === 'device') {
         await playerStore.play()
       }
 
@@ -395,11 +411,21 @@ export async function setupAudio(playerStore, mainStore) {
 
     if (removed && Date.now() - playTime > 1000) {
       console.info('[devices] output removed -> pause')
-      await playerStore.interrupt()
+
+      if (playerStore.isPlaying) {
+        await playerStore.interrupt()
+      } else {
+        // The browser/OS may have paused before the removal was visible.
+        playerStore.pauseOrigin = 'device'
+      }
+
       return
     }
 
-    if (added) {
+    // Only resume when we paused because the output disappeared. A newly
+    // plugged device must not start playback that was stopped for another
+    // reason (user pause, system pause handled by visibility...).
+    if (added && playerStore.pauseOrigin === 'device') {
       console.info('[devices] output added -> play')
       await playerStore.play()
     }
@@ -414,17 +440,14 @@ export async function setupAudio(playerStore, mainStore) {
   var eventPollTimer = null
 
   function checkEvents() {
-
-    if (playerStore.userPaused) {
-      return
-    }
-
     onVisibilityChange()
 
     if (!knownOutputs) {
       return
     }
 
+    // Runs even while user-paused so the device baseline stays current;
+    // onDeviceChange() decides whether playback actions are allowed.
     onDeviceChange()
   }
 
