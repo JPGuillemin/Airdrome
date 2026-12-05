@@ -686,6 +686,7 @@ export async function setupAudio(playerStore, mainStore) {
   // Initialise audio controller with persisted settings
   // -------------------------------------------------------------------------
 
+  audio.setStereoWidthEnabled(playerStore.stereoWidthEnabled)
   audio.setReplayGainMode(storedReplayGainMode)
   audio.setVolume(playerStore.volume)
 

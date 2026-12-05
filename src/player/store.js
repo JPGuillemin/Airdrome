@@ -97,6 +97,9 @@ export var usePlayerStore = defineStore('player', {
       /** Active ReplayGain normalisation mode. */
       replayGainMode: storedReplayGainMode,
 
+      /** Whether the stereo width stage is active. */
+      stereoWidthEnabled: localStorage.getItem('player.stereoWidth') === 'true',
+
       /** Whether the queue loops back to the beginning. */
       repeat: localStorage.getItem('player.repeat') === 'true',
 
@@ -721,6 +724,13 @@ export var usePlayerStore = defineStore('player', {
       audio.setReplayGainMode(mode)
       this.replayGainMode = mode
       localStorage.setItem('player.replayGainMode', String(mode))
+    },
+
+    /** Toggle the stereo width stage and persist the choice. */
+    toggleStereoWidth: function() {
+      this.stereoWidthEnabled = !this.stereoWidthEnabled
+      audio.setStereoWidthEnabled(this.stereoWidthEnabled)
+      localStorage.setItem('player.stereoWidth', String(this.stereoWidthEnabled))
     },
 
     /** Toggle queue repeat and persist it. */

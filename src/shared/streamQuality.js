@@ -7,7 +7,7 @@ import { ref } from 'vue'
 var STORAGE_KEY = 'streamQuality'
 
 /** Bitrates offered by the settings dialog. */
-export var STREAM_BITRATES = [96, 132, 192]
+export var STREAM_BITRATES = [64, 96, 132, 192]
 
 /**
  * Normalize legacy/custom values to the supported bitrates.

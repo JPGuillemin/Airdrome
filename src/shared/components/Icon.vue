@@ -70,6 +70,7 @@
   import iconThreeDotsVertical from '@iconify-icons/bi/three-dots-vertical'
   import iconTracks from '@iconify-icons/bi/list-task'
   import iconTrash from '@iconify-icons/bi/trash'
+  import iconVeryLow from '@iconify-icons/bi/thermometer'
   import iconVolume from '@iconify-icons/bi/volume-up-fill'
   import iconX from '@iconify-icons/bi/x'
   import iconSpin from '@iconify-icons/svg-spinners/bars-scale-middle'
@@ -127,6 +128,7 @@
     'three-dots-vertical': iconThreeDotsVertical.body,
     tracks: iconTracks.body,
     trash: iconTrash.body,
+    verylow: iconVeryLow.body,
     volume: iconVolume.body,
     x: iconX.body,
     spin: '<g transform="scale(0.6)">' + iconSpin.body + '</g>'

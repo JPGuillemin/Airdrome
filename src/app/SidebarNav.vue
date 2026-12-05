@@ -14,7 +14,7 @@
       class="nav-link mt-2"
       :class="{ 'router-link-active': route.fullPath.includes('/queue') }"
     >
-      <Icon icon="soundwave" class="me-2 ml-2" />
+      <Icon icon="stack" class="me-2 ml-2" />
       <span class="bold">Playing</span>
     </router-link>
 

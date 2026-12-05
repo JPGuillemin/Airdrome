@@ -6,6 +6,7 @@
 
 import { sleep } from '@/shared/utils'
 import { useCacheStore } from '@/shared/cache'
+import { createStereoWidth } from './stereoWidth'
 
 // ---------------------------------------------------------------------------
 // ReplayGain
@@ -39,6 +40,7 @@ export var ReplayGainMode = {
  * @property {GainNode} replayGainNode
  * @property {GainNode} fadeNode
  * @property {DynamicsCompressorNode} normalizerNode
+ * @property {Object} stereoWidth
  * @property {Function} dispose
  */
 
@@ -79,6 +81,7 @@ export function AudioController() {
 
   this.replayGainMode = ReplayGainMode.None
   this.replayGain = null
+  this.stereoWidthEnabled = false
   this._context = null
   this.pipeline = null
 
@@ -283,6 +286,27 @@ AudioController.prototype.setReplayGainMode = function(value) {
 }
 
 // ---------------------------------------------------------------------------
+// Stereo width
+// ---------------------------------------------------------------------------
+
+/**
+ * Enable or bypass the stereo width stage.
+ *
+ * The flag is stored even when no pipeline exists yet; the next pipeline
+ * picks it up at creation time.
+ *
+ * @param {boolean} value
+ * @returns {void}
+ */
+AudioController.prototype.setStereoWidthEnabled = function(value) {
+  this.stereoWidthEnabled = value === true
+
+  if (this.pipeline) {
+    this.pipeline.stereoWidth.setEnabled(this.stereoWidthEnabled)
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Playback control
 // ---------------------------------------------------------------------------
 
@@ -438,7 +462,8 @@ AudioController.prototype.loadTrack = async function(options) {
   var nextPipeline = createPipeline(this.getAudioContext(), {
     audio: this.buffer,
     volume: volume,
-    replayGain: this.replayGainFactor()
+    replayGain: this.replayGainFactor(),
+    stereoWidth: this.stereoWidthEnabled
   })
 
   // Abort if another loadTrack() started while we were awaiting the cache.
@@ -531,7 +556,9 @@ AudioController.prototype.loadTrack = async function(options) {
  */
 AudioController.prototype.getActivePipeline = function() {
   if (!this.pipeline) {
-    this.pipeline = createPipeline(this.getAudioContext(), {})
+    this.pipeline = createPipeline(this.getAudioContext(), {
+      stereoWidth: this.stereoWidthEnabled
+    })
   }
 
   return this.pipeline
@@ -667,6 +694,7 @@ AudioController.prototype.replayGainFactor = function() {
  * @param {HTMLAudioElement} [options.audio]
  * @param {number} [options.volume]
  * @param {number} [options.replayGain]
+ * @param {boolean} [options.stereoWidth]
  * @returns {AudioPipeline}
  */
 function createPipeline(context, options) {
@@ -689,6 +717,9 @@ function createPipeline(context, options) {
   var volumeNode = context.createGain()
   var replayGainNode = context.createGain()
   var fadeNode = context.createGain()
+  var stereoWidth = createStereoWidth(context, {
+    enabled: settings.stereoWidth
+  })
   var normalizerNode = context.createDynamicsCompressor()
 
   volumeNode.gain.value = volume
@@ -700,6 +731,9 @@ function createPipeline(context, options) {
     .connect(volumeNode)
     .connect(replayGainNode)
     .connect(fadeNode)
+    .connect(stereoWidth.input)
+
+  stereoWidth.output
     .connect(normalizerNode)
     .connect(context.destination)
 
@@ -709,6 +743,7 @@ function createPipeline(context, options) {
     volumeNode.disconnect()
     replayGainNode.disconnect()
     fadeNode.disconnect()
+    stereoWidth.dispose()
     normalizerNode.disconnect()
     audio.src = ''
     try {
@@ -723,6 +758,7 @@ function createPipeline(context, options) {
     volumeNode: volumeNode,
     replayGainNode: replayGainNode,
     fadeNode: fadeNode,
+    stereoWidth: stereoWidth,
     normalizerNode: normalizerNode,
     dispose: dispose
   }

@@ -42,6 +42,7 @@
                 <button
                   v-longpress-tooltip
                   v-for="option in [
+                    { icon: 'verylow', value: 64 },
                     { icon: 'low', value: 96 },
                     { icon: 'medium', value: 132 },
                     { icon: 'high', value: 192 }

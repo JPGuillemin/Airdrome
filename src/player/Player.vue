@@ -165,6 +165,17 @@
                     <Icon icon="music-note" color="var(--bs-primary)" v-else-if="replayGainMode === ReplayGainMode.Track" />
                     <Icon icon="music-notes-beamed" color="var(--bs-primary)" v-else />
                   </b-button>
+
+                  <b-button
+                    v-longpress-tooltip
+                    title="Stereo width"
+                    variant="transparent"
+                    class="m-0"
+                    :class="{ 'theme-primary': stereoWidthEnabled }"
+                    @click.stop="toggleStereoWidth"
+                  >
+                    <Icon icon="soundwave" />
+                  </b-button>
                 </div>
 
                 <!-- overflow menu MUST NOT be clipped -->
@@ -222,6 +233,20 @@
                       <Icon icon="music-notes-beamed" color="var(--bs-primary)" v-else />
                     </b-button>
                   </div>
+
+                  <div class="d-flex justify-content-center d-md-none px-3 py-1 on-top">
+                    <b-button
+                      v-longpress-tooltip
+                      title="Stereo width"
+                      variant="transparent"
+                      class="m-0 px-2 py-0"
+                      :class="{ 'theme-primary': stereoWidthEnabled }"
+                      @click.stop="toggleStereoWidth"
+                    >
+                      <Icon icon="soundwave" />
+                    </b-button>
+                  </div>
+
                   <div class="d-flex justify-content-center d-md-none px-3 py-1 on-top">
                     <b-button
                       v-longpress-tooltip
@@ -341,6 +366,10 @@
 
       var replayGainMode = computed(function () {
         return playerStore.replayGainMode
+      })
+
+      var stereoWidthEnabled = computed(function () {
+        return playerStore.stereoWidthEnabled
       })
 
       var isMobile = matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0
@@ -587,6 +616,10 @@
         playerStore.toggleReplayGain()
       }
 
+      function toggleStereoWidth() {
+        playerStore.toggleStereoWidth()
+      }
+
       function toggleRepeat() {
         playerStore.toggleRepeat()
       }
@@ -739,6 +772,7 @@
         isPlaying: isPlaying,
         repeatActive: repeatActive,
         replayGainMode: replayGainMode,
+        stereoWidthEnabled: stereoWidthEnabled,
         isFavourite: isFavourite,
         playIcon: playIcon,
         favouriteIcon: favouriteIcon,
@@ -771,6 +805,7 @@
         next: next,
         back: back,
         toggleReplayGain: toggleReplayGain,
+        toggleStereoWidth: toggleStereoWidth,
         toggleRepeat: toggleRepeat,
         toggleFavourite: toggleFavourite,
       }

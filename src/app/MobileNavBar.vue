@@ -43,7 +43,7 @@
         {
           name: 'queue',
           title: 'Playing',
-          icon: 'soundwave',
+          icon: 'stack',
           to: { name: 'queue' },
           match: function (current) {
             return current.path.indexOf('/queue') === 0
