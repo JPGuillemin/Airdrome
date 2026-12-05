@@ -43,7 +43,7 @@
         {
           name: 'queue',
           title: 'Playing',
-          icon: 'stack',
+          icon: 'playlist',
           to: { name: 'queue' },
           match: function (current) {
             return current.path.indexOf('/queue') === 0
@@ -61,7 +61,7 @@
         {
           name: 'playlists',
           title: 'Playlists',
-          icon: 'playlist',
+          icon: 'stars',
           to: { name: 'playlists', params: { sort: 'default' }},
           match: function (current) {
             return current.path.indexOf('/playlist') === 0

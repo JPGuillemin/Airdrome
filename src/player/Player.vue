@@ -165,18 +165,18 @@
                     <Icon icon="music-note" color="var(--bs-primary)" v-else-if="replayGainMode === ReplayGainMode.Track" />
                     <Icon icon="music-notes-beamed" color="var(--bs-primary)" v-else />
                   </b-button>
-
-                  <b-button
-                    v-longpress-tooltip
-                    title="Stereo width"
-                    variant="transparent"
-                    class="m-0"
-                    :class="{ 'theme-primary': stereoWidthEnabled }"
-                    @click.stop="toggleStereoWidth"
-                  >
-                    <Icon icon="soundwave" />
-                  </b-button>
                 </div>
+
+                <b-button
+                  v-longpress-tooltip
+                  title="Stereo width"
+                  variant="transparent"
+                  class="m-0"
+                  :class="{ 'theme-primary': stereoWidthEnabled }"
+                  @click.stop="toggleStereoWidth"
+                >
+                  <Icon icon="soundwave" />
+                </b-button>
 
                 <!-- overflow menu MUST NOT be clipped -->
                 <OverflowMenu direction="up">
@@ -231,19 +231,6 @@
                       <IconReplayGain v-if="replayGainMode === ReplayGainMode.None" />
                       <Icon icon="music-note" color="var(--bs-primary)" v-else-if="replayGainMode === ReplayGainMode.Track" />
                       <Icon icon="music-notes-beamed" color="var(--bs-primary)" v-else />
-                    </b-button>
-                  </div>
-
-                  <div class="d-flex justify-content-center d-md-none px-3 py-1 on-top">
-                    <b-button
-                      v-longpress-tooltip
-                      title="Stereo width"
-                      variant="transparent"
-                      class="m-0 px-2 py-0"
-                      :class="{ 'theme-primary': stereoWidthEnabled }"
-                      @click.stop="toggleStereoWidth"
-                    >
-                      <Icon icon="soundwave" />
                     </b-button>
                   </div>
 

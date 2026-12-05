@@ -104,7 +104,7 @@
     <div v-if="result.playlists.length > 0" class="section-wrapper">
       <div class="d-flex align-items-center justify-content-between">
         <router-link :to="{ name: 'playlists' }" class="d-inline-flex align-items-center">
-          <Icon icon="playlist" class="title-color me-2" />
+          <Icon icon="stars" class="title-color me-2" />
           <span class="section-title">Playlists</span>
         </router-link>
         <b-button

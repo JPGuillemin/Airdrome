@@ -14,7 +14,7 @@
       class="nav-link mt-2"
       :class="{ 'router-link-active': route.fullPath.includes('/queue') }"
     >
-      <Icon icon="stack" class="me-2 ml-2" />
+      <Icon icon="playlist" class="me-2 ml-2" />
       <span class="bold">Playing</span>
     </router-link>
 
@@ -76,7 +76,7 @@
       class="nav-link mt-2"
       :class="{ 'router-link-active': route.fullPath.includes('/playlist') }"
     >
-      <Icon icon="playlist" class="me-2 ml-2" />
+      <Icon icon="stars" class="me-2 ml-2" />
       <span class="bold">Playlists</span>
     </router-link>
 
@@ -120,7 +120,7 @@
       class="nav-link sidebar-settings mt-4"
       @click="openSettings"
     >
-      <Icon icon="gear" class="me-2 ml-2" />
+      <Icon icon="sliders" class="me-2 ml-2" />
       <span class="bold">Settings</span>
     </button>
 

@@ -4,7 +4,7 @@
     <ConfirmDialog ref="confirmDialog" />
     <div class="d-flex justify-content-between align-items-center my-3">
       <div class="d-inline-flex align-items-center">
-        <Icon icon="playlist" class="title-color me-2" />
+        <Icon icon="stars" class="title-color me-2" />
         <span class="main-title">
           Playlists
         </span>
