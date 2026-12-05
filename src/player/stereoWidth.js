@@ -15,7 +15,7 @@
  * Values above 1 can raise peaks above 0 dBFS. The stage is inserted before
  * the normalizer so the latter can absorb some of the extra headroom.
  */
-export var STEREO_WIDTH = 1.50
+export var STEREO_WIDTH = 1.80
 
 /** Ramp duration used when the stage is toggled, in seconds. */
 var RAMP_TIME = 0.03
