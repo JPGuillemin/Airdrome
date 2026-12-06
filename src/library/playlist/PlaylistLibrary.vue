@@ -9,7 +9,7 @@
           Playlists
         </span>
       </div>
-      <ul class="nav adapt-text">
+      <ul class="nav adapt-text header-actions">
         <li>
           <router-link v-longpress-tooltip :to="defaultRoute" title="Recently created">
             <Icon icon="recent" />

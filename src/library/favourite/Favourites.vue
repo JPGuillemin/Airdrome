@@ -8,7 +8,7 @@
           Favourites
         </span>
       </div>
-      <ul class="nav adapt-text">
+      <ul class="nav adapt-text header-actions">
         <li>
           <router-link v-longpress-tooltip :to="albumsRoute" title="Albums">
             <Icon icon="albums" />

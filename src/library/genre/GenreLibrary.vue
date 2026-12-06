@@ -8,7 +8,7 @@
           Genres
         </span>
       </div>
-      <ul class="nav adapt-text">
+      <ul class="nav adapt-text header-actions">
         <li>
           <router-link v-longpress-tooltip :to="sizeRoute" title="Most albums">
             <Icon icon="albums" />
