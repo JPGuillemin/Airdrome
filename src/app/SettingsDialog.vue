@@ -12,12 +12,8 @@
     >
       <div class="settings-body">
         <section class="settings-section">
-          <div class="settings-section-title">
-            Preferences
-          </div>
-
           <div class="settings-fields">
-            <div class="settings-field">
+            <div class="settings-field settings-field-row">
               <div class="settings-field-label">
                 Theme
               </div>
@@ -34,7 +30,7 @@
               </div>
             </div>
 
-            <div class="settings-field">
+            <div class="settings-field settings-field-row">
               <div class="settings-field-label">
                 Bitrate
               </div>
@@ -61,7 +57,7 @@
               </div>
             </div>
 
-            <div class="settings-field">
+            <div class="settings-field settings-field-row">
               <div class="settings-field-label">
                 ReplayGain
               </div>
@@ -83,21 +79,16 @@
               </div>
             </div>
 
-            <div class="settings-field">
+            <div class="settings-field settings-field-row">
               <div class="settings-field-label">
                 Stereo width
               </div>
-              <div class="settings-toggle-row">
-                <span class="settings-toggle-label">
-                  {{ stereoWidthEnabled ? 'Enabled' : 'Disabled' }}
-                </span>
-                <div
-                  class="cache-toggle"
-                  :class="{ active: stereoWidthEnabled }"
-                  @click.stop="toggleStereoWidth"
-                >
-                  <div class="cache-toggle-knob" />
-                </div>
+              <div
+                class="cache-toggle"
+                :class="{ active: stereoWidthEnabled }"
+                @click.stop="toggleStereoWidth"
+              >
+                <div class="cache-toggle-knob" />
               </div>
             </div>
           </div>
@@ -105,10 +96,6 @@
         </section>
 
         <section class="settings-section">
-          <div class="settings-section-title">
-            Storage & account
-          </div>
-
           <div class="settings-info">
             <div class="settings-info-row">
               <span>Audio cache</span>
@@ -595,8 +582,6 @@
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--theme-border-strong) transparent;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -611,6 +596,8 @@
     display: none;
     width: 0;
     height: 0;
+    background: transparent;
+    -webkit-appearance: none;
   }
 
   .settings-body::-webkit-scrollbar-thumb {
@@ -620,6 +607,12 @@
 
   .settings-body::-webkit-scrollbar-track {
     background: transparent;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .settings-body {
+      scrollbar-width: none;
+    }
   }
 
   .settings-section {
@@ -693,16 +686,24 @@
     min-width: 2.25rem;
   }
 
-  .settings-toggle-row {
+  .settings-field-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    min-height: 24px;
   }
 
-  .settings-toggle-label {
-    font-size: 0.8rem;
+  .settings-field-row .settings-field-label {
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+
+  .settings-field-row .settings-quality {
+    justify-content: flex-end;
+  }
+
+  .settings-field-row .settings-swatches {
+    justify-content: flex-end;
   }
 
   .settings-info {
