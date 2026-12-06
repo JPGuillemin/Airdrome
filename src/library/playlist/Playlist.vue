@@ -33,7 +33,7 @@
             title="Playlist Play"
             @click="playNow()"
           >
-            <Icon icon="recycle" />
+            <Icon icon="play" />
           </button>
           <button
             v-longpress-tooltip

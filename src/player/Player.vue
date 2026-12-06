@@ -151,32 +151,7 @@
                   >
                     <Icon :icon="favouriteIcon" />
                   </b-button>
-
-                  <b-button
-                    v-longpress-tooltip
-                    v-if="track && track.replayGain"
-                    title="R.Gain"
-                    variant="transparent"
-                    class="m-0"
-                    :class="{ 'theme-primary': replayGainMode !== ReplayGainMode.None }"
-                    @click.stop="toggleReplayGain"
-                  >
-                    <IconReplayGain v-if="replayGainMode === ReplayGainMode.None" />
-                    <Icon icon="music-note" color="var(--bs-primary)" v-else-if="replayGainMode === ReplayGainMode.Track" />
-                    <Icon icon="music-notes-beamed" color="var(--bs-primary)" v-else />
-                  </b-button>
                 </div>
-
-                <b-button
-                  v-longpress-tooltip
-                  title="Stereo width"
-                  variant="transparent"
-                  class="m-0"
-                  :class="{ 'theme-primary': stereoWidthEnabled }"
-                  @click.stop="toggleStereoWidth"
-                >
-                  <Icon icon="soundwave" />
-                </b-button>
 
                 <!-- overflow menu MUST NOT be clipped -->
                 <OverflowMenu direction="up">
@@ -219,7 +194,7 @@
                     </b-button>
                   </div>
 
-                  <div v-if="track && track.replayGain" class="d-flex justify-content-center d-md-none px-3 py-1 on-top">
+                  <div v-if="track && track.replayGain" class="d-flex justify-content-center px-3 py-1 on-top">
                     <b-button
                       v-longpress-tooltip
                       title="ReplayGain"
@@ -231,6 +206,19 @@
                       <IconReplayGain v-if="replayGainMode === ReplayGainMode.None" />
                       <Icon icon="music-note" color="var(--bs-primary)" v-else-if="replayGainMode === ReplayGainMode.Track" />
                       <Icon icon="music-notes-beamed" color="var(--bs-primary)" v-else />
+                    </b-button>
+                  </div>
+
+                  <div class="d-flex justify-content-center px-3 py-1 on-top">
+                    <b-button
+                      v-longpress-tooltip
+                      title="Stereo width"
+                      variant="transparent"
+                      class="m-0 px-2 py-0"
+                      :class="{ 'theme-primary': stereoWidthEnabled }"
+                      @click.stop="toggleStereoWidth"
+                    >
+                      <Icon :icon="stereoWidthEnabled ? 'soundwave-circle-filled' : 'soundwave-circle'" />
                     </b-button>
                   </div>
 
@@ -848,7 +836,7 @@
     align-items: center;
     justify-content: center;
     flex-wrap: nowrap;
-    gap: 0.15rem;
+    gap: 0.4rem;
   }
 
   /* Right side controls */

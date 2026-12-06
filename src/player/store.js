@@ -721,6 +721,16 @@ export var usePlayerStore = defineStore('player', {
     /** Cycle through ReplayGain modes and persist the choice. */
     toggleReplayGain: function() {
       var mode = (this.replayGainMode + 1) % ReplayGainMode._Length
+      this.setReplayGainMode(mode)
+    },
+
+    /**
+     * Set the ReplayGain mode and persist it.
+     *
+     * @param {number} mode
+     * @returns {void}
+     */
+    setReplayGainMode: function(mode) {
       audio.setReplayGainMode(mode)
       this.replayGainMode = mode
       localStorage.setItem('player.replayGainMode', String(mode))

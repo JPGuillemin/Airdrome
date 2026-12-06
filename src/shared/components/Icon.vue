@@ -10,132 +10,141 @@
     height="1em"
     fill="currentColor"
     preserveAspectRatio="xMidYMid meet"
-    viewBox="0 0 16 16"
+    :viewBox="viewBox"
     class="bi icon"
+    :class="{ 'icon-spin': icon === 'spin' }"
     v-bind="$attrs"
     v-html="path"
   />
 </template>
 <script>
   import { defineComponent } from 'vue'
-  import iconAlbum from '@iconify-icons/bi/disc'
-  import iconArrowUpDown from '@iconify-icons/bi/arrow-up-down'
-  import iconArtist from '@iconify-icons/bi/incognito'
-  import iconCheck from '@iconify-icons/bi/check'
-  import iconCheckCircle from '@iconify-icons/bi/check-circle'
-  import iconChevronRight from '@iconify-icons/bi/chevron-compact-right'
-  import iconCloud from '@iconify-icons/bi/clouds'
-  import iconDownload from '@iconify-icons/bi/download'
-  import iconEdit from '@iconify-icons/bi/pencil-square'
-  import iconFiles from '@iconify-icons/bi/files'
-  import iconFolder from '@iconify-icons/bi/folder'
-  import iconGear from '@iconify-icons/bi/gear-fill'
-  import iconGenre from '@iconify-icons/bi/palette'
-  import iconGoBack from '@iconify-icons/bi/arrow-left-circle'
-  import iconHeart from '@iconify-icons/bi/heart'
-  import iconHeartFill from '@iconify-icons/bi/heart-fill'
-  import iconHigh from '@iconify-icons/bi/thermometer-high'
-  import iconDiscover from '@iconify-icons/bi/speedometer'
-  import iconInfo from '@iconify-icons/bi/info-circle'
-  import iconLibrary from '@iconify-icons/bi/collection'
-  import iconLink from '@iconify-icons/bi/box-arrow-up-right'
-  import iconList from '@iconify-icons/bi/list'
-  import iconLogout from '@iconify-icons/bi/escape'
-  import iconLow from '@iconify-icons/bi/thermometer-low'
-  import iconMedium from '@iconify-icons/bi/thermometer-half'
-  import iconMost from '@iconify-icons/bi/graph-up-arrow'
-  import iconMusicNote from '@iconify-icons/bi/music-note'
-  import iconMusicNoteBeamed from '@iconify-icons/bi/music-note-beamed'
-  import iconMute from '@iconify-icons/bi/volume-mute-fill'
-  import iconNav from '@iconify-icons/bi/list'
-  import iconPause from '@iconify-icons/bi/pause-fill'
-  import iconPerson from '@iconify-icons/bi/person-fill'
-  import iconPlay from '@iconify-icons/bi/play-fill'
-  import iconPlaylist from '@iconify-icons/bi/music-note-list'
-  import iconPlus from '@iconify-icons/bi/plus'
-  import iconPodcast from '@iconify-icons/bi/rss'
-  import iconRadio from '@iconify-icons/bi/broadcast'
-  import iconRandom from '@iconify-icons/bi/dice-3'
-  import iconRecent from '@iconify-icons/bi/clock-history'
-  import iconNew from '@iconify-icons/bi/clock-fill'
-  import iconRecycle from '@iconify-icons/bi/recycle'
-  import iconRefresh from '@iconify-icons/bi/arrow-counterclockwise'
-  import iconReload from '@iconify-icons/bi/arrow-repeat'
-  import iconRepeat from '@iconify-icons/bi/repeat'
-  import iconShuffle from '@iconify-icons/bi/shuffle'
-  import iconSkipEnd from '@iconify-icons/bi/skip-end-fill'
-  import iconSkipStart from '@iconify-icons/bi/skip-start-fill'
-  import iconSliders from '@iconify-icons/bi/sliders'
-  import iconStars from '@iconify-icons/bi/stars'
-  import iconSoundwave from '@iconify-icons/bi/soundwave'
-  import iconStack from '@iconify-icons/bi/stack'
-  import iconThreeDotsVertical from '@iconify-icons/bi/three-dots-vertical'
-  import iconTracks from '@iconify-icons/bi/list-task'
-  import iconTrash from '@iconify-icons/bi/trash'
-  import iconVeryLow from '@iconify-icons/bi/thermometer'
-  import iconVolume from '@iconify-icons/bi/volume-up-fill'
-  import iconX from '@iconify-icons/bi/x'
-  import iconSpin from '@iconify-icons/svg-spinners/bars-scale-middle'
+  import iconAlbum from '@iconify-icons/reicon/cd'
+  import iconArrowUpDown from '@iconify-icons/reicon/sort-down-up'
+  import iconArtist from '@iconify-icons/reicon/incognito'
+  import iconCheck from '@iconify-icons/reicon/check'
+  import iconCheckCircle from '@iconify-icons/reicon/check-circle'
+  import iconChevronRight from '@iconify-icons/reicon/chevron-right'
+  import iconCloud from '@iconify-icons/reicon/cloud'
+  import iconDownload from '@iconify-icons/reicon/download'
+  import iconEdit from '@iconify-icons/reicon/edit'
+  import iconFiles from '@iconify-icons/reicon/files'
+  import iconFolder from '@iconify-icons/reicon/folder'
+  import iconGear from '@iconify-icons/reicon/gear'
+  import iconGenre from '@iconify-icons/reicon/palette2'
+  import iconGoBack from '@iconify-icons/reicon/arrow-left-circle'
+  import iconHeart from '@iconify-icons/reicon/heart'
+  import iconHeartFill from '@iconify-icons/reicon/heart-filled'
+  import iconHigh from '@iconify-icons/reicon/speed-max-filled'
+  import iconDiscover from '@iconify-icons/reicon/speedometer'
+  import iconInfo from '@iconify-icons/reicon/info-circle'
+  import iconLibrary from '@iconify-icons/reicon/library'
+  import iconLink from '@iconify-icons/reicon/arrow-up-right'
+  import iconList from '@iconify-icons/reicon/list'
+  import iconLogout from '@iconify-icons/reicon/logout'
+  import iconLow from '@iconify-icons/reicon/speed-mid'
+  import iconMedium from '@iconify-icons/reicon/speed-max'
+  import iconMost from '@iconify-icons/reicon/chart-trend'
+  import iconMusicNote from '@iconify-icons/reicon/music-note'
+  import iconMusicNoteBeamed from '@iconify-icons/reicon/music-notes'
+  import iconMute from '@iconify-icons/reicon/volume-mute'
+  import iconNav from '@iconify-icons/reicon/menu'
+  import iconPause from '@iconify-icons/reicon/pause'
+  import iconPerson from '@iconify-icons/reicon/user'
+  import iconPlay from '@iconify-icons/reicon/play'
+  import iconPlaylist from '@iconify-icons/reicon/playlist'
+  import iconPlus from '@iconify-icons/reicon/plus'
+  import iconPodcast from '@iconify-icons/reicon/podcast'
+  import iconRadio from '@iconify-icons/reicon/radio'
+  import iconRandom from '@iconify-icons/reicon/shuffle-filled'
+  import iconRecent from '@iconify-icons/reicon/history'
+  import iconNew from '@iconify-icons/reicon/clock'
+  import iconRecycle from '@iconify-icons/reicon/arrows-rotate'
+  import iconRefresh from '@iconify-icons/reicon/refresh'
+  import iconReload from '@iconify-icons/reicon/refresh-2'
+  import iconRepeat from '@iconify-icons/reicon/repeat'
+  import iconShuffle from '@iconify-icons/reicon/shuffle'
+  import iconSkipEnd from '@iconify-icons/reicon/skip-next'
+  import iconSkipStart from '@iconify-icons/reicon/skip-prev'
+  import iconSliders from '@iconify-icons/reicon/sliders'
+  import iconSortAlpha from '@iconify-icons/reicon/sort-alpha'
+  import iconSoundwave from '@iconify-icons/reicon/soundwave'
+  import iconSoundwaveCircle from '@iconify-icons/reicon/soundwave-circle'
+  import iconSoundwaveCircleFilled from '@iconify-icons/reicon/soundwave-circle-filled'
+  import iconStars from '@iconify-icons/reicon/stars'
+  import iconStack from '@iconify-icons/reicon/layers'
+  import iconThreeDotsVertical from '@iconify-icons/reicon/more'
+  import iconTracks from '@iconify-icons/reicon/list-check'
+  import iconTrash from '@iconify-icons/reicon/trash'
+  import iconVeryLow from '@iconify-icons/reicon/speed-low'
+  import iconVolume from '@iconify-icons/reicon/volume-high'
+  import iconX from '@iconify-icons/reicon/x'
+  import iconSpin from '@iconify-icons/reicon/loader'
 
   var icons = {
-    albums: iconAlbum.body,
-    'arrow-up-down': iconArrowUpDown.body,
-    artists: iconArtist.body,
-    check: iconCheck.body,
-    'check-circle': iconCheckCircle.body,
-    'chevron-right': iconChevronRight.body,
-    cloud: iconCloud.body,
-    discover: iconDiscover.body,
-    download: iconDownload.body,
-    edit: iconEdit.body,
-    files: iconFiles.body,
-    folder: iconFolder.body,
-    gear: iconGear.body,
-    genres: iconGenre.body,
-    goback: iconGoBack.body,
-    heart: iconHeart.body,
-    high: iconHigh.body,
-    'heart-fill': iconHeartFill.body,
-    info: iconInfo.body,
-    library: iconLibrary.body,
-    link: iconLink.body,
-    list: iconList.body,
-    logout: iconLogout.body,
-    low: iconLow.body,
-    medium: iconMedium.body,
-    most: iconMost.body,
-    'music-note': iconMusicNote.body,
-    'music-notes-beamed': iconMusicNoteBeamed.body,
-    mute: iconMute.body,
-    nav: iconNav.body,
-    new: iconNew.body,
-    pause: iconPause.body,
-    person: iconPerson.body,
-    play: iconPlay.body,
-    playlist: iconPlaylist.body,
-    plus: iconPlus.body,
-    podcast: iconPodcast.body,
-    radio: iconRadio.body,
-    random: iconRandom.body,
-    recent: iconRecent.body,
-    recycle: iconRecycle.body,
-    refresh: iconRefresh.body,
-    reload: iconReload.body,
-    repeat: iconRepeat.body,
-    shuffle: iconShuffle.body,
-    'skip-end': iconSkipEnd.body,
-    'skip-start': iconSkipStart.body,
-    sliders: iconSliders.body,
-    stars: iconStars.body,
-    soundwave: iconSoundwave.body,
-    stack: iconStack.body,
-    'three-dots-vertical': iconThreeDotsVertical.body,
-    tracks: iconTracks.body,
-    trash: iconTrash.body,
-    verylow: iconVeryLow.body,
-    volume: iconVolume.body,
-    x: iconX.body,
-    spin: '<g transform="scale(0.6)">' + iconSpin.body + '</g>'
+    albums: iconAlbum,
+    'arrow-up-down': iconArrowUpDown,
+    artists: iconArtist,
+    check: iconCheck,
+    'check-circle': iconCheckCircle,
+    'chevron-right': iconChevronRight,
+    cloud: iconCloud,
+    discover: iconDiscover,
+    download: iconDownload,
+    edit: iconEdit,
+    files: iconFiles,
+    folder: iconFolder,
+    gear: iconGear,
+    genres: iconGenre,
+    goback: iconGoBack,
+    heart: iconHeart,
+    high: iconHigh,
+    'heart-fill': iconHeartFill,
+    info: iconInfo,
+    library: iconLibrary,
+    link: iconLink,
+    list: iconList,
+    logout: iconLogout,
+    low: iconLow,
+    medium: iconMedium,
+    most: iconMost,
+    'music-note': iconMusicNote,
+    'music-notes-beamed': iconMusicNoteBeamed,
+    mute: iconMute,
+    nav: iconNav,
+    new: iconNew,
+    pause: iconPause,
+    person: iconPerson,
+    play: iconPlay,
+    playlist: iconPlaylist,
+    plus: iconPlus,
+    podcast: iconPodcast,
+    queue: iconPlaylist,
+    'queue-next': iconTracks,
+    radio: iconRadio,
+    random: iconRandom,
+    recent: iconRecent,
+    recycle: iconRecycle,
+    refresh: iconRefresh,
+    reload: iconReload,
+    repeat: iconRepeat,
+    shuffle: iconShuffle,
+    'skip-end': iconSkipEnd,
+    'skip-start': iconSkipStart,
+    sliders: iconSliders,
+    'sort-alpha': iconSortAlpha,
+    soundwave: iconSoundwave,
+    'soundwave-circle': iconSoundwaveCircle,
+    'soundwave-circle-filled': iconSoundwaveCircleFilled,
+    stars: iconStars,
+    stack: iconStack,
+    'three-dots-vertical': iconThreeDotsVertical,
+    tracks: iconTracks,
+    trash: iconTrash,
+    verylow: iconVeryLow,
+    volume: iconVolume,
+    x: iconX,
+    spin: iconSpin
   }
 
   export default defineComponent({
@@ -144,13 +153,34 @@
       icon: { type: String, required: true }
     },
     computed: {
-      path: function () {
+      iconData: function () {
         if (this.icon in icons) {
           return icons[this.icon]
         }
 
         console.warn('Unknown icon \'' + this.icon + '\'')
+        return null
+      },
+      path: function () {
+        if (this.iconData) {
+          return this.iconData.body
+        }
+
         return ''
+      },
+      viewBox: function () {
+        var data = this.iconData
+
+        if (!data) {
+          return '0 0 24 24'
+        }
+
+        var left = data.left || 0
+        var top = data.top || 0
+        var width = data.width || 24
+        var height = data.height || 24
+
+        return left + ' ' + top + ' ' + width + ' ' + height
       }
     }
   })
@@ -163,5 +193,17 @@
     font-size: 125%;
     vertical-align: text-bottom;
     pointer-events: none;
+  }
+
+  .icon-spin {
+    animation: icon-spin 1s linear infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @keyframes icon-spin {
+    to {
+      transform: rotate(360deg);
+    }
   }
 </style>

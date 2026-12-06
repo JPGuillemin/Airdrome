@@ -57,7 +57,7 @@
         :title="item.name"
         :default-actions="false"
       >
-        <TrackMenuItem icon="recycle" class="on-top" @click="playNow(item.id)">
+        <TrackMenuItem icon="play" class="on-top" @click="playNow(item.id)">
           Play
         </TrackMenuItem>
         <TrackMenuItem icon="random" class="on-top" @click="shuffleNow(item.id)">

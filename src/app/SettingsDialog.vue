@@ -53,11 +53,51 @@
                     'btn-outline-active': streamQuality === option.value,
                     'btn-outline-inactive': streamQuality !== option.value
                   }"
-                  :title="'Stream quality ' + option.value + ' kbps'"
+                  :title="'Streaming rate ' + option.value + ' kbps'"
                   @click="setStreamQuality(option.value)"
                 >
                   <Icon :icon="option.icon" />
                 </button>
+              </div>
+            </div>
+
+            <div class="settings-field">
+              <div class="settings-field-label">
+                ReplayGain
+              </div>
+              <div class="settings-quality">
+                <button
+                  v-longpress-tooltip
+                  v-for="option in replayGainOptions"
+                  :key="option.value"
+                  class="btn btn-sm settings-quality-button"
+                  :class="{
+                    'btn-outline-active': replayGainMode === option.value,
+                    'btn-outline-inactive': replayGainMode !== option.value
+                  }"
+                  :title="option.title"
+                  @click="setReplayGainMode(option.value)"
+                >
+                  {{ option.label }}
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-field">
+              <div class="settings-field-label">
+                Stereo width
+              </div>
+              <div class="settings-toggle-row">
+                <span class="settings-toggle-label">
+                  {{ stereoWidthEnabled ? 'Enabled' : 'Disabled' }}
+                </span>
+                <div
+                  class="cache-toggle"
+                  :class="{ active: stereoWidthEnabled }"
+                  @click.stop="toggleStereoWidth"
+                >
+                  <div class="cache-toggle-knob" />
+                </div>
               </div>
             </div>
           </div>
@@ -141,6 +181,8 @@
   import { pushReload } from '@/shared/reload'
   import { applyTheme } from '@/shared/theme'
   import { streamQuality, setStreamQuality } from '@/shared/streamQuality'
+  import { ReplayGainMode } from '@/player/audio'
+  import { usePlayerStore } from '@/player/store'
 
   export default defineComponent({
     components: {
@@ -158,6 +200,7 @@
     setup: function (props, context) {
       var auth = useAuth()
       var cacheStore = useCacheStore()
+      var playerStore = usePlayerStore()
       var router = useRouter()
       var route = useRoute()
       var confirmDialog = ref(null)
@@ -198,6 +241,36 @@
       function setTheme(color) {
         currentColor.value = color
         applyTheme(color)
+      }
+
+      /** ReplayGain modes offered by the settings dialog. */
+      var replayGainOptions = [
+        { value: ReplayGainMode.None, label: 'Off', title: 'No ReplayGain' },
+        { value: ReplayGainMode.Track, label: 'Track', title: 'Track ReplayGain' },
+        { value: ReplayGainMode.Album, label: 'Album', title: 'Album ReplayGain' }
+      ]
+
+      var replayGainMode = computed(function () {
+        return playerStore.replayGainMode
+      })
+
+      var stereoWidthEnabled = computed(function () {
+        return playerStore.stereoWidthEnabled
+      })
+
+      /**
+       * Select a ReplayGain mode.
+       *
+       * @param {number} mode
+       * @returns {void}
+       */
+      function setReplayGainMode(mode) {
+        playerStore.setReplayGainMode(mode)
+      }
+
+      /** Toggle the stereo width stage. */
+      function toggleStereoWidth() {
+        playerStore.toggleStereoWidth()
       }
 
       /** Audio cache size in megabytes. */
@@ -471,6 +544,11 @@
         swatchStyle: swatchStyle,
         streamQuality: streamQuality,
         setStreamQuality: setStreamQuality,
+        replayGainOptions: replayGainOptions,
+        replayGainMode: replayGainMode,
+        setReplayGainMode: setReplayGainMode,
+        stereoWidthEnabled: stereoWidthEnabled,
+        toggleStereoWidth: toggleStereoWidth,
         cacheSize: cacheSize,
         showAboutModal: showAboutModal,
         rescan: rescan,
@@ -613,6 +691,18 @@
 
   .settings-quality-button {
     min-width: 2.25rem;
+  }
+
+  .settings-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 24px;
+  }
+
+  .settings-toggle-label {
+    font-size: 0.8rem;
   }
 
   .settings-info {

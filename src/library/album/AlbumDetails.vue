@@ -38,7 +38,7 @@
 
         <div class="text-nowrap">
           <b-button v-longpress-tooltip variant="transparent" class="header-buttons" title="Album Play" @click="playNow">
-            <Icon icon="recycle" />
+            <Icon icon="play" />
           </b-button>
           <b-button v-longpress-tooltip variant="transparent" class="header-buttons" title="Album Shuffle" @click="shuffleNow">
             <Icon icon="random" />

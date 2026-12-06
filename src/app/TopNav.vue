@@ -28,7 +28,7 @@
           title="Settings"
           @click="store.showSettings()"
         >
-          <Icon icon="list" color="var(--bs-secondary)" />
+          <Icon icon="sliders" color="var(--bs-secondary)" />
         </button>
       </div>
     </div>

@@ -56,7 +56,7 @@
       <div v-if="albumId" class="track-info-actions">
         <div class="d-flex flex-wrap align-items-center" :class="{ invisible: !album }">
           <b-button v-longpress-tooltip variant="transparent" class="header-buttons" title="Album Play" @click="playNow">
-            <Icon icon="recycle" />
+            <Icon icon="play" />
           </b-button>
           <b-button v-longpress-tooltip variant="transparent" class="header-buttons" title="Album Shuffle" @click="shuffleNow">
             <Icon icon="random" />

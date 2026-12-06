@@ -10,17 +10,17 @@
       </div>
       <ul class="nav adapt-text">
         <li>
-          <router-link :to="albumsRoute">
+          <router-link v-longpress-tooltip :to="albumsRoute" title="Albums">
             <Icon icon="albums" />
           </router-link>
         </li>
         <li>
-          <router-link :to="artistsRoute">
+          <router-link v-longpress-tooltip :to="artistsRoute" title="Artists">
             <Icon icon="artists" />
           </router-link>
         </li>
         <li>
-          <router-link :to="tracksRoute">
+          <router-link v-longpress-tooltip :to="tracksRoute" title="Tracks">
             <Icon icon="tracks" />
           </router-link>
         </li>

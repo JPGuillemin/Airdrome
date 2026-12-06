@@ -10,27 +10,27 @@
       </div>
       <ul class="nav adapt-text">
         <li>
-          <router-link :to="sortRoute('recently-added')">
+          <router-link v-longpress-tooltip :to="sortRoute('recently-added')" title="Recently added">
             <Icon icon="new" />
           </router-link>
         </li>
         <li>
-          <router-link :to="sortRoute('most-played')">
+          <router-link v-longpress-tooltip :to="sortRoute('most-played')" title="Most played">
             <Icon icon="most" />
           </router-link>
         </li>
         <li>
-          <router-link :to="sortRoute('recently-played')">
+          <router-link v-longpress-tooltip :to="sortRoute('recently-played')" title="Recently played">
             <Icon icon="recent" />
           </router-link>
         </li>
         <li>
-          <router-link :to="sortRoute('a-z')">
-            A-z
+          <router-link v-longpress-tooltip :to="sortRoute('a-z')" title="A-Z">
+            <Icon icon="sort-alpha" />
           </router-link>
         </li>
         <li>
-          <router-link :to="sortRoute('random')">
+          <router-link v-longpress-tooltip :to="sortRoute('random')" title="Random">
             <Icon icon="random" />
           </router-link>
         </li>

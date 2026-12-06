@@ -10,13 +10,13 @@
       </div>
       <ul class="nav adapt-text">
         <li>
-          <router-link :to="defaultRoute">
-            <Icon icon="most" />
+          <router-link v-longpress-tooltip :to="defaultRoute" title="Most albums">
+            <Icon icon="albums" />
           </router-link>
         </li>
         <li>
-          <router-link :to="azRoute">
-            A-z
+          <router-link v-longpress-tooltip :to="azRoute" title="A-Z">
+            <Icon icon="sort-alpha" />
           </router-link>
         </li>
       </ul>
