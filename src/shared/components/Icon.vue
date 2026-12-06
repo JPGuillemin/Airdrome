@@ -55,7 +55,7 @@
   import iconPlaylist from '@iconify-icons/reicon/playlist'
   import iconPlus from '@iconify-icons/reicon/plus'
   import iconPodcast from '@iconify-icons/reicon/podcast'
-  import iconRadio from '@iconify-icons/reicon/radio'
+  import iconRadio from '@iconify-icons/reicon/station'
   import iconRandom from '@iconify-icons/reicon/shuffle-filled'
   import iconRecent from '@iconify-icons/reicon/history'
   import iconNew from '@iconify-icons/reicon/clock'
