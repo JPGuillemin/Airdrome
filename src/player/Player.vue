@@ -74,7 +74,7 @@
                   >
                 </div>
 
-                <div style="min-width:0; flex:1;">
+                <div style="min-width:0; flex:1; padding-right:10px;">
                   <div class="player-text-wrap">
                     <template v-if="track.artists.length">
                       <router-link
