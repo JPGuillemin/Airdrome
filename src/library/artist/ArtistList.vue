@@ -39,20 +39,17 @@
         :title="item.name"
         :default-actions="false"
       >
-        <TrackMenuItem icon="play" class="on-top" @click="playNow(item.id)">
-          Play
-        </TrackMenuItem>
         <TrackMenuItem icon="random" class="on-top" @click="shuffleNow(item.id)">
-          Shuffle
+          PLay artist shuffle
         </TrackMenuItem>
         <TrackMenuItem icon="radio" class="on-top" @click="radioNow(item.id)">
-          Radio
+          PLay artist radio
         </TrackMenuItem>
         <TrackMenuItem :icon="favouriteIcon(item.id)" class="on-top" @click.stop="toggleFavourite(item.id)">
-          Like
+          Like / unlike
         </TrackMenuItem>
-        <TrackMenuItem icon="plus" class="on-top" @click="addToPlaylist(item)">
-          Playlist
+        <TrackMenuItem icon="stars" class="on-top" @click="addToPlaylist(item)">
+          Add to playlist
         </TrackMenuItem>
       </RowActionsMenu>
     </template>

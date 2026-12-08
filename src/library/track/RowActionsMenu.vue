@@ -18,21 +18,21 @@
           <div class="modal-body p-3">
             <!-- Track actions (disabled for albums / artists, which provide their own items through the slot) -->
             <template v-if="defaultActions">
-              <TrackMenuItem v-if="!track.isUnavailable" icon="plus" class="on-top" @click="setNextInQueue()">
-                Next
+              <TrackMenuItem v-if="!track.isUnavailable" icon="playlist" class="on-top" @click="setNextInQueue()">
+                Play next
               </TrackMenuItem>
-              <TrackMenuItem v-if="!track.isUnavailable" icon="plus" class="on-top" @click="addToQueue()">
-                Queue
+              <TrackMenuItem v-if="!track.isUnavailable" icon="playlist" class="on-top" @click="addToQueue()">
+                Add to queue
               </TrackMenuItem>
 
               <!-- Conditional playlist action -->
               <TrackMenuItem
                 v-if="!isPlaylistView"
-                icon="plus"
+                icon="stars"
                 class="on-top"
                 @click="showPlaylistSelect = true"
               >
-                Playlist
+                Add to playlist
               </TrackMenuItem>
 
               <TrackMenuItem
@@ -42,11 +42,11 @@
                 class="on-top"
                 @click="$emit('remove'); close()"
               >
-                Remove
+                Remove from playlist
               </TrackMenuItem>
 
               <TrackMenuItem v-if="!track.isStream" :icon="favouriteIcon" class="on-top" @click.stop="toggleFavourite()">
-                Like
+                Like / Unlike
               </TrackMenuItem>
               <TrackMenuItem v-if="!track.isStream" icon="download" class="on-top" @click="download()">
                 Download

@@ -58,31 +58,31 @@
         :default-actions="false"
       >
         <TrackMenuItem icon="play" class="on-top" @click="playNow(item.id)">
-          Play
+          Play album
         </TrackMenuItem>
         <TrackMenuItem icon="random" class="on-top" @click="shuffleNow(item.id)">
-          Shuffle
+          Shuffle album
         </TrackMenuItem>
         <TrackMenuItem icon="radio" class="on-top" @click="radioNow(item.id)">
-          Radio
+          PLay album radio
         </TrackMenuItem>
         <TrackMenuItem :icon="favouriteIcon(item.id)" class="on-top" @click.stop="toggleFavourite(item.id)">
-          Like
+          Like / unlike
         </TrackMenuItem>
-        <TrackMenuItem icon="plus" class="on-top" @click="playNext(item.id)">
-          Next
+        <TrackMenuItem icon="playlist" class="on-top" @click="playNext(item.id)">
+          Play next
         </TrackMenuItem>
-        <TrackMenuItem icon="plus" class="on-top" @click="addToQueue(item.id)">
-          Queue
+        <TrackMenuItem icon="playlist" class="on-top" @click="addToQueue(item.id)">
+          Add to queue
         </TrackMenuItem>
-        <TrackMenuItem icon="plus" class="on-top" @click="addToPlaylist(item)">
-          Playlist
+        <TrackMenuItem icon="stars" class="on-top" @click="addToPlaylist(item)">
+          Add to playlist
         </TrackMenuItem>
         <TrackMenuItem v-if="cachedMap[item.id] === false" icon="download" class="on-top" @click="cacheAlbum(item.id)">
-          Cache
+          Add to cache
         </TrackMenuItem>
         <TrackMenuItem v-if="cachedMap[item.id] === true" icon="trash" class="on-top" @click="clearAlbumCache(item.id)">
-          Cache
+          Remove from cache
         </TrackMenuItem>
       </RowActionsMenu>
     </template>
