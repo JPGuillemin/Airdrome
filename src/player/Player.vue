@@ -154,7 +154,7 @@
                 </div>
 
                 <!-- overflow menu MUST NOT be clipped -->
-                <OverflowMenu direction="up">
+                <OverflowMenu direction="up" icon="up-circle" class="ps-1">
                   <div class="d-flex justify-content-center px-3 py-1 on-top">
                     <Slider
                       v-model="playerStore.volume"

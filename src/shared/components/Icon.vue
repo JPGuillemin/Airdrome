@@ -47,6 +47,7 @@
   import iconMost from '@iconify-icons/reicon/chart-trend'
   import iconMusicNote from '@iconify-icons/reicon/music-note'
   import iconMusicNoteBeamed from '@iconify-icons/reicon/music-notes'
+  import iconMusicNoteVariant from '@iconify-icons/reicon/music-note-variant'
   import iconMute from '@iconify-icons/reicon/volume-mute'
   import iconNav from '@iconify-icons/reicon/menu'
   import iconPause from '@iconify-icons/reicon/pause'
@@ -77,7 +78,9 @@
   import iconTracks from '@iconify-icons/reicon/list-check'
   import iconTrash from '@iconify-icons/reicon/trash'
   import iconVeryLow from '@iconify-icons/reicon/speed-low'
+  import iconUpCircle from '@iconify-icons/reicon/angle-up-circle'
   import iconVolume from '@iconify-icons/reicon/volume-high'
+  import iconVolumeKnobFilled from '@iconify-icons/reicon/volume-knob-filled'
   import iconX from '@iconify-icons/reicon/x'
   import iconSpin from '@iconify-icons/reicon/loader'
 
@@ -110,6 +113,7 @@
     most: iconMost,
     'music-note': iconMusicNote,
     'music-notes-beamed': iconMusicNoteBeamed,
+    'music-note-variant': iconMusicNoteVariant,
     mute: iconMute,
     nav: iconNav,
     new: iconNew,
@@ -141,8 +145,10 @@
     'three-dots-vertical': iconThreeDotsVertical,
     tracks: iconTracks,
     trash: iconTrash,
+    'up-circle': iconUpCircle,
     verylow: iconVeryLow,
     volume: iconVolume,
+    'volume-knob-filled': iconVolumeKnobFilled,
     x: iconX,
     spin: iconSpin
   }

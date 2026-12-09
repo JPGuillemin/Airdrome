@@ -35,7 +35,7 @@
       title="More actions"
       type="button"
     >
-      <Icon icon="three-dots-vertical" />
+      <Icon :icon="icon" />
     </button>
 
     <Teleport to="body">
@@ -83,6 +83,8 @@
       // (ex: clic droit / long-press sur une ligne).
       /** Render no trigger; the menu is opened through openAt(). */
       external:  { type: Boolean, default: false },
+      /** Icon name for the trigger button. */
+      icon:      { type: String, default: 'three-dots-vertical' },
     },
 
     setup: function (props) {
