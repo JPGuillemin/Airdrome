@@ -15,7 +15,19 @@
  * Values above 1 can raise peaks above 0 dBFS. The stage is inserted before
  * the normalizer so the latter can absorb some of the extra headroom.
  */
-export var STEREO_WIDTH = 2.0
+export var STEREO_WIDTH = 2.5
+
+/**
+ * High-shelf cut applied to the side signal.
+ *
+ * The side channel tends to carry the brightest content (cymbals, reverb,
+ * room reflections), so boosting it also boosts the highs. Pulling the top
+ * of the side signal down keeps the width effect without brightening the mix.
+ */
+export var SIDE_HIGH_SHELF_FREQ = 6000
+
+/** Side high-shelf gain, in dB. */
+export var SIDE_HIGH_SHELF_GAIN = -4
 
 /** Ramp duration used when the stage is toggled, in seconds. */
 var RAMP_TIME = 0.03
@@ -37,9 +49,11 @@ var RAMP_TIME = 0.03
 /**
  * Create a mid/side stereo width stage.
  *
- * The matrix is:
- *   L' = ((1 + w) / 2) * L + ((1 - w) / 2) * R
- *   R' = ((1 - w) / 2) * L + ((1 + w) / 2) * R
+ * The side signal is high-shelved before being scaled by `STEREO_WIDTH`,
+ * which keeps the effect from sounding brighter than the original.
+ *
+ * When disabled the stage is bypassed (dry passthrough), so the output is
+ * sample-equivalent to the input.
  *
  * @param {AudioContext} context
  * @param {Object} [options]
@@ -55,10 +69,23 @@ export function createStereoWidth(context, options) {
   var splitter = context.createChannelSplitter(2)
   var merger = context.createChannelMerger(2)
   var input = context.createGain()
-  var gainLL = context.createGain()
-  var gainRL = context.createGain()
-  var gainLR = context.createGain()
-  var gainRR = context.createGain()
+
+  // Dry path
+  var dryL = context.createGain()
+  var dryR = context.createGain()
+
+  // Wet path (mid/side)
+  var midGainL = context.createGain()
+  var midGainR = context.createGain()
+  var midNode = context.createGain()
+  var sideGainL = context.createGain()
+  var sideGainR = context.createGain()
+  var sideNode = context.createGain()
+  var sideFilter = context.createBiquadFilter()
+  var sideWidth = context.createGain()
+  var sideMinus = context.createGain()
+  var wetL = context.createGain()
+  var wetR = context.createGain()
 
   // Force a stereo input so a mono source is duplicated instead of leaving
   // the right splitter output silent.
@@ -67,61 +94,82 @@ export function createStereoWidth(context, options) {
   input.channelInterpretation = 'speakers'
   input.connect(splitter)
 
-  splitter.connect(gainLL, 0)
-  splitter.connect(gainLR, 0)
-  splitter.connect(gainRL, 1)
-  splitter.connect(gainRR, 1)
+  // Dry path: straight through to the output.
+  splitter.connect(dryL, 0)
+  splitter.connect(dryR, 1)
+  dryL.connect(merger, 0, 0)
+  dryR.connect(merger, 0, 1)
 
-  gainLL.connect(merger, 0, 0)
-  gainRL.connect(merger, 0, 0)
-  gainLR.connect(merger, 0, 1)
-  gainRR.connect(merger, 0, 1)
+  // Mid = (L + R) / 2
+  midGainL.gain.value = 0.5
+  midGainR.gain.value = 0.5
+  splitter.connect(midGainL, 0)
+  splitter.connect(midGainR, 1)
+  midGainL.connect(midNode)
+  midGainR.connect(midNode)
+
+  // Side = (L - R) / 2
+  sideGainL.gain.value = 0.5
+  sideGainR.gain.value = -0.5
+  splitter.connect(sideGainL, 0)
+  splitter.connect(sideGainR, 1)
+  sideGainL.connect(sideNode)
+  sideGainR.connect(sideNode)
+
+  // Tame the side signal's highs so the effect does not sound brighter.
+  sideFilter.type = 'highshelf'
+  sideFilter.frequency.value = SIDE_HIGH_SHELF_FREQ
+  sideFilter.gain.value = SIDE_HIGH_SHELF_GAIN
+  sideNode.connect(sideFilter)
+
+  sideFilter.connect(sideWidth)
+  sideWidth.gain.value = width
+
+  sideMinus.gain.value = -1
+  sideWidth.connect(sideMinus)
+
+  // L' = M + w*S, R' = M - w*S
+  midNode.connect(wetL)
+  sideWidth.connect(wetL)
+  midNode.connect(wetR)
+  sideMinus.connect(wetR)
+  wetL.connect(merger, 0, 0)
+  wetR.connect(merger, 0, 1)
 
   /**
-   * Target matrix gains for the current enabled/width state.
+   * Ramp an AudioParam to a target value.
    *
-   * @returns {Object}
+   * @param {AudioParam} param
+   * @param {number} value
+   * @param {boolean} immediate
+   * @returns {void}
    */
-  function matrix() {
-    if (!enabled) {
-      return { ll: 1, rl: 0, lr: 0, rr: 1 }
+  function ramp(param, value, immediate) {
+    if (immediate) {
+      param.value = value
+      return
     }
 
-    var half = (1 + width) / 2
-    var cross = (1 - width) / 2
-
-    return { ll: half, rl: cross, lr: cross, rr: half }
+    var now = context.currentTime
+    param.cancelScheduledValues(now)
+    param.setValueAtTime(param.value, now)
+    param.linearRampToValueAtTime(value, now + RAMP_TIME)
   }
 
   /**
-   * Apply the matrix to the four gain nodes.
+   * Apply the current enabled state.
    *
    * @param {boolean} [immediate] - Set values without ramping.
    * @returns {void}
    */
   function apply(immediate) {
-    var target = matrix()
-    var gains = [
-      [gainLL, target.ll],
-      [gainRL, target.rl],
-      [gainLR, target.lr],
-      [gainRR, target.rr]
-    ]
+    var dry = enabled ? 0 : 1
+    var wet = enabled ? 1 : 0
 
-    for (var i = 0; i < gains.length; i++) {
-      var param = gains[i][0].gain
-      var value = gains[i][1]
-
-      if (immediate) {
-        param.value = value
-        continue
-      }
-
-      var now = context.currentTime
-      param.cancelScheduledValues(now)
-      param.setValueAtTime(param.value, now)
-      param.linearRampToValueAtTime(value, now + RAMP_TIME)
-    }
+    ramp(dryL.gain, dry, immediate)
+    ramp(dryR.gain, dry, immediate)
+    ramp(wetL.gain, wet, immediate)
+    ramp(wetR.gain, wet, immediate)
   }
 
   /**
@@ -156,17 +204,26 @@ export function createStereoWidth(context, options) {
     }
 
     width = Math.max(0, Math.min(4, value))
-    apply(false)
+    ramp(sideWidth.gain, width, false)
   }
 
   /** Disconnect every node in the stage. */
   function dispose() {
     input.disconnect()
     splitter.disconnect()
-    gainLL.disconnect()
-    gainRL.disconnect()
-    gainLR.disconnect()
-    gainRR.disconnect()
+    dryL.disconnect()
+    dryR.disconnect()
+    midGainL.disconnect()
+    midGainR.disconnect()
+    midNode.disconnect()
+    sideGainL.disconnect()
+    sideGainR.disconnect()
+    sideNode.disconnect()
+    sideFilter.disconnect()
+    sideWidth.disconnect()
+    sideMinus.disconnect()
+    wetL.disconnect()
+    wetR.disconnect()
     merger.disconnect()
   }
 
