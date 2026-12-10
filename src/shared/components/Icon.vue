@@ -74,7 +74,7 @@
   import iconSoundwaveCircleFilled from '@iconify-icons/reicon/soundwave-circle-filled'
   import iconStars from '@iconify-icons/reicon/stars'
   import iconStack from '@iconify-icons/reicon/layers'
-  import iconThreeDotsVertical from '@iconify-icons/reicon/more'
+  import iconThreeDots from '@iconify-icons/reicon/more'
   import iconTracks from '@iconify-icons/reicon/list-check'
   import iconTrash from '@iconify-icons/reicon/trash'
   import iconVeryLow from '@iconify-icons/reicon/speed-low'
@@ -83,7 +83,6 @@
   import iconVolumeKnobFilled from '@iconify-icons/reicon/volume-knob-filled'
   import iconX from '@iconify-icons/reicon/x'
   import iconSpin from '@iconify-icons/reicon/loader'
-  import iconVDots from '@iconify-icons/bi/three-dots-vertical'
 
   var icons = {
     albums: iconAlbum,
@@ -143,7 +142,7 @@
     'soundwave-circle-filled': iconSoundwaveCircleFilled,
     stars: iconStars,
     stack: iconStack,
-    'three-dots-vertical': iconThreeDotsVertical,
+    'three-dots': iconThreeDots,
     tracks: iconTracks,
     trash: iconTrash,
     'up-circle': iconUpCircle,
@@ -151,8 +150,7 @@
     volume: iconVolume,
     'volume-knob-filled': iconVolumeKnobFilled,
     x: iconX,
-    spin: iconSpin,
-    vdots: iconVDots
+    spin: iconSpin
   }
 
   export default defineComponent({
