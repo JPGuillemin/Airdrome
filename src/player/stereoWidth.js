@@ -15,7 +15,7 @@
  * Values above 1 can raise peaks above 0 dBFS. The stage is inserted before
  * the normalizer so the latter can absorb some of the extra headroom.
  */
-export var STEREO_WIDTH = 2.5
+export var STEREO_WIDTH = 2.1
 
 /**
  * High-shelf cut applied to the side signal.
@@ -24,10 +24,10 @@ export var STEREO_WIDTH = 2.5
  * room reflections), so boosting it also boosts the highs. Pulling the top
  * of the side signal down keeps the width effect without brightening the mix.
  */
-export var SIDE_HIGH_SHELF_FREQ = 6000
+export var SIDE_HIGH_SHELF_FREQ = 8000
 
 /** Side high-shelf gain, in dB. */
-export var SIDE_HIGH_SHELF_GAIN = -4
+export var SIDE_HIGH_SHELF_GAIN = -3
 
 /** Ramp duration used when the stage is toggled, in seconds. */
 var RAMP_TIME = 0.03
