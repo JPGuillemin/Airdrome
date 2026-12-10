@@ -83,6 +83,7 @@
   import iconVolumeKnobFilled from '@iconify-icons/reicon/volume-knob-filled'
   import iconX from '@iconify-icons/reicon/x'
   import iconSpin from '@iconify-icons/reicon/loader'
+  import iconVDots from '@iconify-icons/bi/three-dots-vertical'
 
   var icons = {
     albums: iconAlbum,
@@ -150,7 +151,8 @@
     volume: iconVolume,
     'volume-knob-filled': iconVolumeKnobFilled,
     x: iconX,
-    spin: iconSpin
+    spin: iconSpin,
+    vdots: iconVDots
   }
 
   export default defineComponent({
