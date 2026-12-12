@@ -29,6 +29,19 @@ export var SIDE_HIGH_SHELF_FREQ = 8000
 /** Side high-shelf gain, in dB. */
 export var SIDE_HIGH_SHELF_GAIN = -3
 
+/**
+ * Wet-path limiter settings.
+ *
+ * The widened signal can exceed 0 dBFS on dense material. A DynamicsCompressor
+ * with a hard knee and a high ratio acts as a brickwall limiter. It is placed
+ * on the wet path only, so the bypass (dry) path stays transparent.
+ */
+export var LIMITER_THRESHOLD = -1.5
+export var LIMITER_KNEE = 0
+export var LIMITER_RATIO = 20
+export var LIMITER_ATTACK = 0.001
+export var LIMITER_RELEASE = 0.1
+
 /** Ramp duration used when the stage is toggled, in seconds. */
 var RAMP_TIME = 0.03
 
@@ -86,6 +99,15 @@ export function createStereoWidth(context, options) {
   var sideMinus = context.createGain()
   var wetL = context.createGain()
   var wetR = context.createGain()
+  var wetMerger = context.createChannelMerger(2)
+  var limiter = context.createDynamicsCompressor()
+  var wetSplit = context.createChannelSplitter(2)
+
+  limiter.threshold.value = LIMITER_THRESHOLD
+  limiter.knee.value = LIMITER_KNEE
+  limiter.ratio.value = LIMITER_RATIO
+  limiter.attack.value = LIMITER_ATTACK
+  limiter.release.value = LIMITER_RELEASE
 
   // Force a stereo input so a mono source is duplicated instead of leaving
   // the right splitter output silent.
@@ -133,8 +155,12 @@ export function createStereoWidth(context, options) {
   sideWidth.connect(wetL)
   midNode.connect(wetR)
   sideMinus.connect(wetR)
-  wetL.connect(merger, 0, 0)
-  wetR.connect(merger, 0, 1)
+  wetL.connect(wetMerger, 0, 0)
+  wetR.connect(wetMerger, 0, 1)
+  wetMerger.connect(limiter)
+  limiter.connect(wetSplit)
+  wetSplit.connect(merger, 0, 0)
+  wetSplit.connect(merger, 1, 1)
 
   /**
    * Ramp an AudioParam to a target value.
@@ -224,6 +250,9 @@ export function createStereoWidth(context, options) {
     sideMinus.disconnect()
     wetL.disconnect()
     wetR.disconnect()
+    wetMerger.disconnect()
+    limiter.disconnect()
+    wetSplit.disconnect()
     merger.disconnect()
   }
 
