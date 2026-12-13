@@ -7,6 +7,7 @@
 import { orderBy } from 'lodash-es'
 import { toQueryString } from '@/shared/utils'
 import { OfflineError } from './client'
+import { albumHasAlbumArtist } from './normalize'
 
 export var libraryMethods = {
   // -------------------------------------------------------------------------
@@ -313,7 +314,12 @@ export var libraryMethods = {
     var self = this
     var artistResponse = await this.fetch('rest/getArtist', { id: id })
     var artist = artistResponse.artist
-    var albumList = artist.album || []
+    // The server may also return albums where the artist is only a track
+    // artist (Subsonic.ArtistParticipations); only walk the artist's own
+    // albums here.
+    var albumList = (artist.album || []).filter(function(album) {
+      return albumHasAlbumArtist(album, id)
+    })
     var ordered = orderBy(albumList, function(x) {
       return x.year || 0
     }, 'desc')

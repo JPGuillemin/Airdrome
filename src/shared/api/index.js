@@ -107,6 +107,7 @@ import { urlMethods } from './urls'
  * @property {Track[]} [topTracks]
  * @property {Artist[]} [similarArtist]
  * @property {Album[]} [albums]
+ * @property {Album[]} [contributions] Albums where the artist is only a track artist
  * @property {string} [image]
  */
 

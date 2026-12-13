@@ -5,6 +5,36 @@
 
 import { startCase, uniqBy } from 'lodash-es'
 
+/**
+ * True when the artist is credited as one of the album artists of the album.
+ * Falls back to the legacy artistId field when the server does not return
+ * OpenSubsonic album artist arrays, and treats albums without any album
+ * artist information as the artist's own.
+ *
+ * @param {Object} album
+ * @param {string} artistId
+ * @returns {boolean}
+ */
+export function albumHasAlbumArtist(album, artistId) {
+  var artists = album.artists
+
+  if (artists && artists.length) {
+    for (var i = 0; i < artists.length; i++) {
+      if (artists[i] && artists[i].id === artistId) {
+        return true
+      }
+    }
+
+    return false
+  }
+
+  if (album.artistId != null) {
+    return album.artistId === artistId
+  }
+
+  return true
+}
+
 export var normalizeMethods = {
   /**
    * @param {Object} item
@@ -179,6 +209,20 @@ export var normalizeMethods = {
       return getAlbumTime(b) - getAlbumTime(a)
     })
 
+    // Navidrome merges albums where the artist is only a track artist into
+    // getArtist when Subsonic.ArtistParticipations is enabled. Keep those
+    // apart from the artist's own discography ("Contributions").
+    var albums = []
+    var contributions = []
+
+    for (var i = 0; i < sortedAlbums.length; i++) {
+      if (albumHasAlbumArtist(sortedAlbums[i], item.id)) {
+        albums.push(sortedAlbums[i])
+      } else {
+        contributions.push(sortedAlbums[i])
+      }
+    }
+
     var musicBrainzUrl = undefined
 
     if (item.musicBrainzId) {
@@ -193,7 +237,7 @@ export var normalizeMethods = {
       image = item.artistImageUrl
     }
 
-    var trackCount = rawAlbums.reduce(function(acc, album) {
+    var trackCount = albums.reduce(function(acc, album) {
       return acc + (album.songCount || 0)
     }, 0)
 
@@ -201,13 +245,14 @@ export var normalizeMethods = {
       id: item.id,
       name: item.name,
       description: (item.biography || '').replace(/<a[^>]*>.*?<\/a>/gm, ''),
-      genres: uniqBy(sortedAlbums.flatMap(this.normalizeGenres, this), 'name'),
+      genres: uniqBy(albums.flatMap(this.normalizeGenres, this), 'name'),
       albumCount: item.albumCount,
       trackCount: trackCount,
       favourite: !!item.starred,
       lastFmUrl: item.lastFmUrl,
       musicBrainzUrl: musicBrainzUrl,
-      albums: sortedAlbums.map(this.normalizeAlbum, this),
+      albums: albums.map(this.normalizeAlbum, this),
+      contributions: contributions.map(this.normalizeAlbum, this),
       similarArtist: (item.similarArtist || []).map(this.normalizeArtist, this),
       topTracks: (item.topSongs || []).slice(0, 5).map(this.normalizeTrack, this),
       image: image
