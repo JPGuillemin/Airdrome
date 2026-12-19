@@ -7,6 +7,7 @@
         :title="item.name"
         :image="item.image"
         :circle="true"
+        :title-only="item.albumCount == null"
         draggable="true"
         @dragstart="rowMenu.onMouseUp"
         @click.capture="onTileClick"

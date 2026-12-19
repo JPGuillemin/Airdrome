@@ -80,6 +80,15 @@
         :show-image="true"
         :no-artist="true"
       />
+      <template v-if="musicians.length > 0">
+        <div class="d-inline-flex align-items-center">
+          <Icon icon="person" class="title-color me-2" />
+          <span class="section-title">
+            Musicians
+          </span>
+        </div>
+        <ArtistList :items="musicians" tile-size="90" allow-h-scroll />
+      </template>
       <div v-if="album.description" class="row">
         <div class="d-inline-flex align-items-center mt3">
           <Icon icon="info" class="title-color me-2" />
@@ -111,6 +120,7 @@
   import { usePlayerStore } from '@/player/store'
   import { useCacheStore } from '@/shared/cache'
   import { useLoader } from '@/shared/loader'
+  import ArtistList from '@/library/artist/ArtistList.vue'
   import TrackList from '@/library/track/TrackList.vue'
   import EditPlaylistModal from '@/library/playlist/EditPlaylistModal.vue'
   import IconMusicBrainz from '@/shared/components/IconMusicBrainz.vue'
@@ -147,8 +157,117 @@
     return false
   }
 
+  /** Stable identity key for an artist reference (id when available, name otherwise). */
+  function artistKey(artist) {
+    if (!artist) {
+      return ''
+    }
+
+    if (artist.id !== undefined && artist.id !== null && artist.id !== '') {
+      return 'id:' + artist.id
+    }
+
+    if (artist.name) {
+      return 'name:' + String(artist.name).toLowerCase()
+    }
+
+    return ''
+  }
+
+  /** Unique artists listed in the Artist tags of the album tracks. */
+  function collectTrackArtists(albumData) {
+    var tracks = albumData && albumData.tracks ? albumData.tracks : []
+    var artists = []
+    var seen = {}
+
+    for (var i = 0; i < tracks.length; i++) {
+      var trackArtists = tracks[i].artists || []
+
+      for (var j = 0; j < trackArtists.length; j++) {
+        var artist = trackArtists[j]
+        var key = artistKey(artist)
+
+        if (!key || seen[key]) {
+          continue
+        }
+
+        seen[key] = true
+        artists.push(artist)
+      }
+    }
+
+    return artists
+  }
+
+  /** True when two artist lists contain the same unique artists. */
+  function sameArtistSet(first, second) {
+    var firstKeys = {}
+    var secondKeys = {}
+    var firstCount = 0
+    var secondCount = 0
+    var i
+
+    for (i = 0; i < first.length; i++) {
+      var firstKey = artistKey(first[i])
+
+      if (firstKey && !firstKeys[firstKey]) {
+        firstKeys[firstKey] = true
+        firstCount += 1
+      }
+    }
+
+    for (i = 0; i < second.length; i++) {
+      var secondKey = artistKey(second[i])
+
+      if (secondKey && !secondKeys[secondKey]) {
+        secondKeys[secondKey] = true
+        secondCount += 1
+      }
+    }
+
+    if (firstCount !== secondCount) {
+      return false
+    }
+
+    for (var key in firstKeys) {
+      if (!secondKeys[key]) {
+        return false
+      }
+    }
+
+    return true
+  }
+
+  /** Find an artist in the library directory by id, falling back to name. */
+  function findDirectoryArtist(directory, artist) {
+    var i
+
+    for (i = 0; i < directory.length; i++) {
+      var candidate = directory[i]
+
+      if (candidate && artist.id && candidate.id &&
+        String(candidate.id) === String(artist.id)) {
+        return candidate
+      }
+    }
+
+    if (artist.name) {
+      for (i = 0; i < directory.length; i++) {
+        var namedCandidate = directory[i]
+
+        if (namedCandidate && (!artist.id || !namedCandidate.id) && namedCandidate.name &&
+          String(namedCandidate.name).toLowerCase() === String(artist.name).toLowerCase()) {
+          return namedCandidate
+        }
+      }
+    }
+
+    return null
+  }
+
   export default defineComponent({
     components: {
+      ArtistList: ArtistList,
       TrackList: TrackList,
       IconMusicBrainz: IconMusicBrainz,
       EditPlaylistModal: EditPlaylistModal
@@ -175,6 +294,56 @@
       var radioStore = useRadioStore()
 
       var album = ref(null)
+
+      /** Artists listed in the track Artist tags when they differ from Album Artist. */
+      var musicians = ref([])
+
+      /** Build the Musicians row from track artists, enriched with library data. */
+      async function loadMusicians(albumData) {
+        var trackArtists = collectTrackArtists(albumData)
+        var albumArtists = albumData.artists || []
+
+        if (!trackArtists.length || sameArtistSet(trackArtists, albumArtists)) {
+          musicians.value = []
+          return
+        }
+
+        var items = []
+
+        for (var i = 0; i < trackArtists.length; i++) {
+          items.push({
+            id: trackArtists[i].id,
+            name: trackArtists[i].name,
+            image: trackArtists[i].image,
+            albumCount: trackArtists[i].albumCount
+          })
+        }
+
+        musicians.value = items
+
+        var directory = []
+
+        try {
+          directory = await api.getArtists()
+        } catch (error) {
+          console.error(error)
+          return
+        }
+
+        var enriched = []
+
+        for (var j = 0; j < trackArtists.length; j++) {
+          var entry = findDirectoryArtist(directory, trackArtists[j])
+
+          if (entry) {
+            enriched.push(entry)
+          } else {
+            enriched.push(items[j])
+          }
+        }
+
+        musicians.value = enriched
+      }
 
       // Derived from the shared cache status map so the menu item switches
       // between Cache and Clear cache as tracks are added or removed.
@@ -219,6 +388,8 @@
         try {
           var result = await api.getAlbumDetails(props.id)
           album.value = result
+          // Load the Musicians row without delaying the album display.
+          loadMusicians(result)
           // Prime the shared cache-status map used by the computed above.
           await cacheStore.isCached(result)
 
@@ -423,6 +594,7 @@
 
       return {
         album: album,
+        musicians: musicians,
         cached: cached,
         favouriteStore: favouriteStore,
         playlistStore: playlistStore,
