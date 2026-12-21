@@ -44,9 +44,6 @@
           <b-button v-if="artist.trackCount > 0" v-longpress-tooltip variant="transparent" class="header-buttons" title="Like Artist" @click="toggleFavourite">
             <Icon :icon="favouriteIcon" />
           </b-button>
-          <ExternalLink :href="listenBrainzUrl" class="btn btn-link header-buttons" title="MusicBrainz">
-            <IconMusicBrainz />
-          </ExternalLink>
           <OverflowMenu v-if="artist.trackCount > 0" direction="up" variant="transparent" class="header-buttons">
             <TrackMenuItem icon="plus" class="on-top" @click="addToPlaylist">
               Playlist
@@ -131,7 +128,6 @@
   import { usePlaylistStore } from '@/library/playlist/store'
   import { useMainStore } from '@/shared/store'
   import { usePlayerStore } from '@/player/store'
-  import IconMusicBrainz from '@/shared/components/IconMusicBrainz.vue'
   import { useRadioStore } from '@/player/radio'
   import { longPressTooltip } from '@/shared/tooltips'
   import { useLoader } from '@/shared/loader'

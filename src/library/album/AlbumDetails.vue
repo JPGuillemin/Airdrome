@@ -49,9 +49,6 @@
           <b-button v-longpress-tooltip variant="transparent" class="header-buttons" title="Like Album" @click="toggleFavourite">
             <Icon :icon="favouriteIcon" />
           </b-button>
-          <ExternalLink :href="listenBrainzUrl" class="btn btn-link header-buttons" title="MusicBrainz">
-            <IconMusicBrainz />
-          </ExternalLink>
           <OverflowMenu direction="up" variant="transparent" class="header-buttons">
             <TrackMenuItem icon="plus" class="on-top" @click="setNextInQueue">
               Next
@@ -123,7 +120,6 @@
   import ArtistList from '@/library/artist/ArtistList.vue'
   import TrackList from '@/library/track/TrackList.vue'
   import EditPlaylistModal from '@/library/playlist/EditPlaylistModal.vue'
-  import IconMusicBrainz from '@/shared/components/IconMusicBrainz.vue'
   import { useRouter, useRoute } from 'vue-router'
   import { useRadioStore } from '@/player/radio'
   import { longPressTooltip } from '@/shared/tooltips'
