@@ -265,7 +265,6 @@
     components: {
       ArtistList: ArtistList,
       TrackList: TrackList,
-      IconMusicBrainz: IconMusicBrainz,
       EditPlaylistModal: EditPlaylistModal
     },
 

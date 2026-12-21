@@ -135,7 +135,6 @@
 
   export default defineComponent({
     components: {
-      IconMusicBrainz: IconMusicBrainz,
       AlbumList: AlbumList,
       ArtistList: ArtistList,
       TrackList: TrackList,
