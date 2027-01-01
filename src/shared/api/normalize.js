@@ -60,6 +60,14 @@ export var normalizeMethods = {
       artists = item.artists
     }
 
+    var albumArtists = artists
+
+    if (item.albumArtists && item.albumArtists.length) {
+      albumArtists = item.albumArtists
+    } else if (item.albumArtist) {
+      albumArtists = [{ id: item.albumArtistId, name: item.albumArtist }]
+    }
+
     var image = undefined
 
     if (item.albumId) {
@@ -77,6 +85,7 @@ export var normalizeMethods = {
       album: item.album,
       albumId: item.albumId,
       artists: artists,
+      albumArtists: albumArtists,
       url: this.getStreamUrl(item.id),
       image: image,
       suffix: item.suffix,

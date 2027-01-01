@@ -128,6 +128,31 @@
           </dd>
 
           <dt class="col-5">
+            Musicians
+          </dt>
+          <dd class="col-7">
+            <template v-if="musicianLinks.length">
+              <span v-for="(artist, index) in musicianLinks" :key="artist.id || artist.name || index">
+                <span v-if="index > 0">, </span>
+                <router-link
+                  v-if="artist.id"
+                  :to="{ name: 'artist', params: { id: artist.id } }"
+                  class="track-info-banner-link"
+                  @click="$emit('close')"
+                >
+                  {{ artist.name }}
+                </router-link>
+                <span v-else>
+                  {{ artist.name }}
+                </span>
+              </span>
+            </template>
+            <template v-else>
+              —
+            </template>
+          </dd>
+
+          <dt class="col-5">
             Track
           </dt>
           <dd class="col-7">
@@ -296,15 +321,29 @@
       })
 
       var artistLinks = computed(function () {
-        if (props.track && props.track.artists && props.track.artists.length) {
-          return props.track.artists
+        if (props.track && props.track.albumArtists && props.track.albumArtists.length) {
+          return props.track.albumArtists
         }
 
         if (album.value && album.value.artists && album.value.artists.length) {
           return album.value.artists
         }
 
+        if (props.track && props.track.artists && props.track.artists.length) {
+          return props.track.artists
+        }
+
         return []
+      })
+
+      var musicianLinks = computed(function () {
+        if (!props.track || !props.track.artists) {
+          return []
+        }
+
+        return props.track.artists.filter(function (artist) {
+          return artist && artist.name
+        })
       })
 
       var artistNames = computed(function () {
@@ -716,6 +755,7 @@
         backgroundImage: backgroundImage,
         favouriteIcon: favouriteIcon,
         artistLinks: artistLinks,
+        musicianLinks: musicianLinks,
         artistNames: artistNames,
         albumId: albumId,
         albumName: albumName,

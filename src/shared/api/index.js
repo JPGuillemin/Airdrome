@@ -47,7 +47,8 @@ import { urlMethods } from './urls'
  * @property {number} [track]
  * @property {string} [album]
  * @property {string} [albumId]
- * @property {ArtistRef[]} artists
+ * @property {ArtistRef[]} artists Track artists from the Artist tags
+ * @property {ArtistRef[]} albumArtists Album artists from the Album Artist tags
  * @property {boolean} [isStream]
  * @property {boolean} [isPodcast]
  * @property {boolean} [isUnavailable]
