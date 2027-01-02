@@ -7,7 +7,7 @@
 import { orderBy } from 'lodash-es'
 import { toQueryString } from '@/shared/utils'
 import { OfflineError } from './client'
-import { albumHasAlbumArtist } from './normalize'
+import { albumHasAlbumArtist, trackHasArtist } from './normalize'
 
 export var libraryMethods = {
   // -------------------------------------------------------------------------
@@ -315,11 +315,10 @@ export var libraryMethods = {
     var artistResponse = await this.fetch('rest/getArtist', { id: id })
     var artist = artistResponse.artist
     // The server may also return albums where the artist is only a track
-    // artist (Subsonic.ArtistParticipations); only walk the artist's own
-    // albums here.
-    var albumList = (artist.album || []).filter(function(album) {
-      return albumHasAlbumArtist(album, id)
-    })
+    // artist (Subsonic.ArtistParticipations); walk those too so tracks
+    // tagged with the artist are included, but only keep the tracks the
+    // artist actually appears on.
+    var albumList = artist.album || []
     var ordered = orderBy(albumList, function(x) {
       return x.year || 0
     }, 'desc')
@@ -353,7 +352,14 @@ export var libraryMethods = {
       startNext()
 
       if (album.tracks && album.tracks.length) {
-        yield album.tracks
+        var ownAlbum = albumHasAlbumArtist(album, id)
+        var tracks = album.tracks.filter(function(track) {
+          return ownAlbum || trackHasArtist(track, id)
+        })
+
+        if (tracks.length) {
+          yield tracks
+        }
       }
     }
   },

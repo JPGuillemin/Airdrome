@@ -35,6 +35,35 @@ export function albumHasAlbumArtist(album, artistId) {
   return true
 }
 
+/**
+ * True when the artist is credited as one of the track artists of the track.
+ * Falls back to the legacy artistId field when the server does not return
+ * OpenSubsonic artist arrays.
+ *
+ * @param {Object} track
+ * @param {string} artistId
+ * @returns {boolean}
+ */
+export function trackHasArtist(track, artistId) {
+  var artists = track.artists
+
+  if (artists && artists.length) {
+    for (var i = 0; i < artists.length; i++) {
+      if (artists[i] && artists[i].id === artistId) {
+        return true
+      }
+    }
+
+    return false
+  }
+
+  if (track.artistId != null) {
+    return track.artistId === artistId
+  }
+
+  return false
+}
+
 export var normalizeMethods = {
   /**
    * @param {Object} item
